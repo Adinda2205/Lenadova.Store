@@ -1,0 +1,97 @@
+@import "bootstrap/scss/bootstrap";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+$pink-soft: #f8c8dc;
+$pink-vibe: #f472b6;
+$pink-light: #fff0f5;
+$emerald-main: #2e8b57;
+$emerald-dark: #1e5c3a;
+$emerald-soft: #e8f5e9;
+$dark-text: #2d3748;
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: $dark-text;
+    min-height: 100vh;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(248, 200, 220, 0.4);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(46, 139, 87, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 38px rgba(244, 114, 182, 0.2);
+    }
+}
+
+.btn-pink {
+    background-color: $pink-vibe;
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    &:hover {
+        background-color: #ec4899;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(244, 114, 182, 0.4);
+    }
+}
+
+.btn-emerald {
+    background-color: $emerald-main;
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    &:hover {
+        background-color: $emerald-dark;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(46, 139, 87, 0.4);
+    }
+}
+
+.ppt-poster-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(145deg, #ffffff 0%, $pink-light 100%);
+    border: 2px solid $pink-soft;
+    transition: all 0.4s ease;
+    
+    .poster-header {
+        background: linear-gradient(90deg, $pink-soft, $emerald-soft);
+        padding: 12px 20px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    &:hover {
+        transform: scale(1.02) rotate(-0.5deg);
+        border-color: $emerald-main;
+    }
+}
+
+.badge-soft-pink {
+    background-color: #fce7f3;
+    color: #db2777;
+    border-radius: 8px;
+    padding: 6px 14px;
+}
+
+.badge-soft-emerald {
+    background-color: $emerald-soft;
+    color: $emerald-dark;
+    border-radius: 8px;
+    padding: 6px 14px;
+}
