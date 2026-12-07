@@ -2,108 +2,107 @@
 
 @section('content')
 <div class="container py-4">
-    
-    <!-- HEADER DASHBOARD -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- HEADER DASHBOARD KEUANGAN -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
         <div>
             <h3 class="fw-bold text-dark m-0">Dashboard Keuangan</h3>
             <p class="text-muted small m-0">Ringkasan aktivitas transaksi & statistik anggaran akun Anda.</p>
         </div>
-        <span class="badge px-3 py-2 rounded-pill fw-semibold shadow-sm" style="background: #ffe5ec; color: #d63384;">
-            <i class="bi bi-circle-fill me-1 small"></i> Real-time Update
+        <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: #fce4ec; color: #e91e63;">
+            ● Real-time Update
         </span>
     </div>
 
-    <!-- KARTU STATISTIK DENGAN GRADASI PINK SOFT & GLASSMORPHISM -->
-    <div class="row g-4 mb-5">
-        
-        <!-- CARD 1: TOTAL PENGELUARAN (GRADASI PINK SOFT AESTHETIC) -->
+    <!-- 3 KARTU STATISTIK ASLI (PINK & PUTIH) -->
+    <div class="row g-4 mb-4">
+        <!-- KARTU 1: PINK -->
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 text-white position-relative overflow-hidden" 
-                 style="background: linear-gradient(135deg, #ff85a2, #f72585); min-height: 160px;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <span class="small fw-semibold opacity-90">Total Pengeluaran Lunas</span>
-                        <h2 class="fw-bold my-2">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</h2>
-                        <span class="badge bg-white bg-opacity-25 rounded-pill px-3 py-1 small">
-                            <i class="bi bi-check-circle-fill me-1"></i>Dari {{ $totalTransaksiLunas }} transaksi berhasil
-                        </span>
-                    </div>
-                    <div class="rounded-circle p-3 bg-white bg-opacity-20 d-flex align-items-center justify-content-center shadow-sm" style="width: 50px; height: 50px;">
-                        <i class="bi bi-wallet2 fs-4 text-white"></i>
+            <div class="p-4 rounded-4 text-white shadow-sm h-100" style="background: linear-gradient(135deg, #f43f85 0%, #e91e63 100%);">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="small fw-semibold opacity-90">Total Pendapatan Lunas</span>
+                    <div class="bg-white rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                        <i class="bi bi-wallet2" style="color: #e91e63;"></i>
                     </div>
                 </div>
+                <h2 class="fw-bold my-2" id="dashTotalRevenue">Rp 0</h2>
+                <span class="badge rounded-pill px-3 py-1 small" style="background-color: rgba(255,255,255,0.2);" id="dashSuccessBadge">
+                    ✔ Dari 0 transaksi berhasil
+                </span>
             </div>
         </div>
 
-        <!-- CARD 2: TOTAL TRANSAKSI (WHITE GLASS WITH PINK ACCENT) -->
+        <!-- KARTU 2: PUTIH -->
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 position-relative overflow-hidden bg-white" 
-                 style="border-left: 5px solid #ff85a2 !important; min-height: 160px;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <span class="text-muted small fw-semibold">Total Transaksi</span>
-                        <h2 class="fw-bold text-dark my-2">{{ $totalTransaksi }} <span class="fs-6 text-muted fw-normal">Order</span></h2>
-                        <span class="text-secondary small">
-                            <i class="bi bi-clock-history me-1"></i>Termasuk pending & selesai
-                        </span>
-                    </div>
-                    <div class="rounded-circle p-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #ffe5ec; color: #f72585; width: 50px; height: 50px;">
-                        <i class="bi bi-receipt fs-4"></i>
+            <div class="bg-white p-4 rounded-4 shadow-sm border h-100" style="border-left: 4px solid #f43f85 !important;">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="small text-muted fw-semibold">Total Transaksi</span>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background-color: #fce4ec; color: #e91e63;">
+                        <i class="bi bi-receipt"></i>
                     </div>
                 </div>
+                <div class="d-flex align-items-baseline gap-2 my-2">
+                    <h2 class="fw-bold text-dark m-0" id="dashTotalOrders">0</h2>
+                    <span class="text-muted small">Order</span>
+                </div>
+                <small class="text-muted"><i class="bi bi-clock me-1"></i> Termasuk pending & selesai</small>
             </div>
         </div>
 
-        <!-- CARD 3: RATA-RATA TRANSAKSI (WHITE GLASS WITH ROSE ACCENT) -->
+        <!-- KARTU 3: PUTIH -->
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 position-relative overflow-hidden bg-white" 
-                 style="border-left: 5px solid #ffb3c1 !important; min-height: 160px;">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <span class="text-muted small fw-semibold">Rata-Rata Transaksi</span>
-                        <h2 class="fw-bold text-dark my-2">Rp {{ number_format($rataRataPengeluaran, 0, ',', '.') }}</h2>
-                        <span class="text-secondary small">
-                            <i class="bi bi-calculator me-1"></i>Estimasi biaya per pesanan
-                        </span>
-                    </div>
-                    <div class="rounded-circle p-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #fff0f3; color: #ff4d6d; width: 50px; height: 50px;">
-                        <i class="bi bi-graph-up-arrow fs-4"></i>
+            <div class="bg-white p-4 rounded-4 shadow-sm border h-100" style="border-left: 4px solid #f43f85 !important;">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="small text-muted fw-semibold">Rata-Rata Transaksi</span>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background-color: #fce4ec; color: #e91e63;">
+                        <i class="bi bi-graph-up-arrow"></i>
                     </div>
                 </div>
+                <h2 class="fw-bold text-dark my-2" id="dashAvgOrder">Rp 0</h2>
+                <small class="text-muted"><i class="bi bi-calculator me-1"></i> Estimasi biaya per pesanan</small>
             </div>
         </div>
-
     </div>
 
-    <!-- HERO SECTION BANNER DENGAN BACKGROUND GRADASI PINK-PUTIH SOFT -->
-    <div class="card border-0 shadow-sm rounded-4 p-5 text-center position-relative overflow-hidden" 
-         style="background: linear-gradient(180deg, #fff0f3 0%, #ffffff 100%);">
-        
-        <div class="py-3">
-            <span class="badge px-3 py-2 rounded-pill fw-semibold mb-3 border" style="background: #ffffff; color: #f72585; border-color: #ffc2d1 !important;">
-                ✨ Jasa Desain Premium & Template PPT Poster
-            </span>
-            
-            <h1 class="fw-extrabold text-dark display-5 mb-3">
-                Wujudkan Desain Visual Impian Anda <br>bersama <span style="color: #f72585;">Lenadova</span><span style="color: #ff758f;">Store</span>
-            </h1>
-            
-            <p class="text-muted col-lg-8 mx-auto lead fs-6 mb-4">
-                Layanan pembuatan slide presentasi, poster event, branding kit, dan asset kreatif cepat dengan estetika terbaik.
-            </p>
-
-            <div class="d-flex justify-content-center gap-3">
-                <a href="/pemesanan" class="btn px-4 py-2.5 rounded-3 fw-bold text-white shadow-sm" style="background: linear-gradient(135deg, #ff758f, #f72585);">
-                    <i class="bi bi-magic me-1"></i> Buat Pesanan Baru
-                </a>
-                <a href="/katalog" class="btn btn-outline-danger px-4 py-2.5 rounded-3 fw-bold" style="border-color: #ff758f; color: #f72585;">
-                    <i class="bi bi-grid me-1"></i> Lihat Katalog
-                </a>
-            </div>
+    <!-- BANNER PINK AESTHETIC (PERSIS TEKS, FONT & WARNA ASLI) -->
+    <div class="p-5 rounded-4 text-center shadow-sm" style="background: linear-gradient(180deg, #fff0f5 0%, #fff8fa 100%); border: 1px solid #fce4ec;">
+        <span class="badge bg-white rounded-pill px-4 py-2 mb-4 fw-semibold shadow-sm" style="color: #e91e63; border: 1px solid #f8bbd0;">
+            ✨ Jasa Desain Premium & Template PPT Poster
+        </span>
+        <h1 class="text-dark mb-3" style="font-weight: 300; font-size: 2.75rem; letter-spacing: -0.5px; line-height: 1.25;">
+            Wujudkan Desain Visual Impian Anda<br>
+            bersama <span style="background: linear-gradient(90deg, #e91e63 0%, #f48fb1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 400;">LenadovaStore</span>
+        </h1>
+        <p class="text-muted mx-auto mb-4" style="max-width: 620px; font-weight: 300; line-height: 1.7;">
+            Layanan pembuatan slide presentasi, poster event, branding kit, dan asset kreatif cepat dengan estetika terbaik.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{{ url('/pemesanan') }}" class="btn text-white fw-semibold px-4 py-2.5 rounded-3 shadow-sm" style="background: linear-gradient(90deg, #f43f85 0%, #e91e63 100%); border: none;">
+                <i class="bi bi-magic me-2"></i> Buat Pesanan Baru
+            </a>
+            <a href="{{ url('/katalog') }}" class="btn bg-white fw-semibold px-4 py-2.5 rounded-3" style="color: #e91e63; border: 1px solid #f8bbd0;">
+                <i class="bi bi-grid me-2"></i> Lihat Katalog
+            </a>
         </div>
-
     </div>
-
 </div>
+
+<!-- SKRIP OTOMATIS HUBUNGKAN DATA TRANSAKSI -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const transactions = JSON.parse(localStorage.getItem('lenadova_transactions')) || [];
+    
+    let totalRevenue = 0;
+    transactions.forEach(item => {
+        totalRevenue += parseInt(item.total) || 0;
+    });
+
+    const totalOrders = transactions.length;
+    const avgOrder = totalOrders > 0 ? Math.round(totalRevenue / totalOrders) : 0;
+
+    document.getElementById('dashTotalRevenue').textContent = "Rp " + totalRevenue.toLocaleString('id-ID');
+    document.getElementById('dashSuccessBadge').textContent = "✔ Dari " + totalOrders + " transaksi berhasil";
+    document.getElementById('dashTotalOrders').textContent = totalOrders;
+    document.getElementById('dashAvgOrder').textContent = "Rp " + avgOrder.toLocaleString('id-ID');
+});
+</script>
 @endsection

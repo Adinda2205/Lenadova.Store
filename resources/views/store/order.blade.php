@@ -41,7 +41,7 @@
                         <input type="range" class="form-range" id="qtyInput" min="1" max="50" value="5">
                     </div>
 
-                    <!-- 4. OPSI REVISI (OPSIONAL, TIDAK OTOMATIS) -->
+                    <!-- 4. OPSI REVISI -->
                     <div class="mb-2">
                         <label class="form-label fw-semibold text-dark small d-block">Opsi Revisi</label>
                         <div class="form-check">
@@ -89,7 +89,7 @@
     </div>
 </div>
 
-<!-- JAVASCRIPT HITUNG BIAYA & WHATSAPP AUTO TEXT -->
+<!-- JAVASCRIPT HITUNG BIAYA, SIMPAN TRANSAKSI OTOMATIS & WHATSAPP -->
 <script>
 const categorySelect = document.getElementById('categorySelect');
 const qtyInput = document.getElementById('qtyInput');
@@ -130,6 +130,17 @@ revisionRadios.forEach(r => r.addEventListener('change', calculateTotal));
 
 calculateTotal();
 
+function saveTransactionAutomatically(transactionData) {
+    // Ambil data transaksi yang sudah tersimpan sebelumnya (kosong jika belum ada)
+    const existingData = JSON.parse(localStorage.getItem('lenadova_transactions')) || [];
+    
+    // Tambahkan transaksi terbaru di urutan paling atas
+    existingData.unshift(transactionData);
+    
+    // Simpan kembali secara otomatis
+    localStorage.setItem('lenadova_transactions', JSON.stringify(existingData));
+}
+
 function sendToWhatsApp() {
     const customerName = document.getElementById('customerName').value.trim();
 
@@ -141,14 +152,36 @@ function sendToWhatsApp() {
 
     const selectedOption = categorySelect.options[categorySelect.selectedIndex];
     const categoryName = selectedOption.getAttribute('data-name');
+    const unitName = selectedOption.getAttribute('data-unit');
 
     const result = calculateTotal();
     const revisionStatus = result.revisionFee > 0 
         ? 'Revisi > 1 Jam (+Rp 2.000)' 
         : 'Tanpa Revisi / ≤ 1 Jam (Gratis)';
 
-    // FORMAT PESAN WA
+    // 1. CATAT OTOMATIS KE RIWAYAT & LAPORAN KEUANGAN
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+    });
+
+    const newTransaction = {
+        id: 'INV-' + Date.now().toString().slice(-6),
+        date: formattedDate,
+        customerName: customerName,
+        category: categoryName,
+        qty: result.qty + ' ' + unitName,
+        revision: result.revisionFee > 0 ? 'Ya (+Rp 2.000)' : 'Tidak (Rp 0)',
+        total: result.total,
+        status: 'Masuk / Diproses'
+    };
+
+    saveTransactionAutomatically(newTransaction);
+
+    // 2. FORMAT PESAN WA
     let text = `Halo *LenadovaStore*! Saya ingin pesan jasa desain:\n\n`;
+    text += `🧾 *No. Order:* ${newTransaction.id}\n`;
     text += `👤 *Nama Pemesan:* ${customerName}\n`;
     text += `📌 *Kategori:* ${categoryName}\n`;
     text += `🔢 *Jumlah Unit/Slide:* ${result.qty}\n`;
