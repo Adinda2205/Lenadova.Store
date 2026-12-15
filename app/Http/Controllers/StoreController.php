@@ -15,14 +15,15 @@ class StoreController extends Controller
 
     public function dashboard()
     {
-        $totalPemasukan = Order::where('status', 'Lunas')->sum('total');
+        // Hitung seluruh nilai pesanan dari MySQL
+        $totalPemasukan = Order::sum('total');
 
         $totalTransaksi = Order::count();
 
         $totalTransaksiLunas = Order::where('status', 'Lunas')->count();
 
-        $rataRataPengeluaran = $totalTransaksiLunas > 0
-            ? $totalPemasukan / $totalTransaksiLunas
+        $rataRataPengeluaran = $totalTransaksi > 0
+            ? $totalPemasukan / $totalTransaksi
             : 0;
 
         return view('store.dashboard', compact(
@@ -102,20 +103,34 @@ class StoreController extends Controller
             ->orderBy('created_at')
             ->get();
 
-        $totalPendapatan = Order::where('status', 'Lunas')->sum('total');
+        // Hitung otomatis seluruh pesanan
+        $totalRevenue = $orders->sum('total');
+        $totalRevision = $orders->sum('revision_fee');
+        $totalDesign = $orders->sum('base_price');
+        $totalOrders = $orders->count();
 
-        $subtotal = $totalPendapatan;
+        $avgOrder = $totalOrders > 0
+            ? round($totalRevenue / $totalOrders)
+            : 0;
+
+        // Variabel ringkasan untuk tampilan riwayat
+        $totalPendapatan = $totalRevenue;
+        $subtotal = $totalRevenue;
         $biayaAdmin = $orders->isNotEmpty() ? 1000 : 0;
 
         $statusLunasCount = Order::where('status', 'Lunas')->count();
-
         $statusPendingCount = Order::where('status', '!=', 'Lunas')->count();
 
         return view('store.history', compact(
             'orders',
+            'totalRevenue',
+            'totalRevision',
+            'totalDesign',
+            'totalOrders',
+            'avgOrder',
+            'totalPendapatan',
             'subtotal',
             'biayaAdmin',
-            'totalPendapatan',
             'statusLunasCount',
             'statusPendingCount'
         ));
@@ -129,6 +144,16 @@ class StoreController extends Controller
         return redirect()->back()->with(
             'success',
             'Transaksi berhasil dihapus!'
+        );
+    }
+
+    public function clearAllOrders()
+    {
+        Order::query()->delete();
+
+        return redirect()->back()->with(
+            'success',
+            'Seluruh jurnal transaksi berhasil dikosongkan!'
         );
     }
 }
