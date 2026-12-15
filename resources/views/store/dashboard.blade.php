@@ -13,9 +13,7 @@
         </span>
     </div>
 
-    <!-- 3 KARTU STATISTIK ASLI (PINK & PUTIH) -->
     <div class="row g-4 mb-4">
-        <!-- KARTU 1: PINK -->
         <div class="col-md-4">
             <div class="p-4 rounded-4 text-white shadow-sm h-100" style="background: linear-gradient(135deg, #f43f85 0%, #e91e63 100%);">
                 <div class="d-flex justify-content-between align-items-start mb-2">
@@ -24,14 +22,13 @@
                         <i class="bi bi-wallet2" style="color: #e91e63;"></i>
                     </div>
                 </div>
-                <h2 class="fw-bold my-2" id="dashTotalRevenue">Rp 0</h2>
-                <span class="badge rounded-pill px-3 py-1 small" style="background-color: rgba(255,255,255,0.2);" id="dashSuccessBadge">
-                    ✔ Dari 0 transaksi berhasil
+                <h2 class="fw-bold my-2">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</h2>
+                <span class="badge rounded-pill px-3 py-1 small" style="background-color: rgba(255,255,255,0.2);">
+                    ✔ Dari {{ $totalTransaksiLunas }} transaksi berhasil
                 </span>
             </div>
         </div>
 
-        <!-- KARTU 2: PUTIH -->
         <div class="col-md-4">
             <div class="bg-white p-4 rounded-4 shadow-sm border h-100" style="border-left: 4px solid #f43f85 !important;">
                 <div class="d-flex justify-content-between align-items-start mb-2">
@@ -41,14 +38,13 @@
                     </div>
                 </div>
                 <div class="d-flex align-items-baseline gap-2 my-2">
-                    <h2 class="fw-bold text-dark m-0" id="dashTotalOrders">0</h2>
+                    <h2 class="fw-bold text-dark m-0">{{ $totalTransaksi }}</h2>
                     <span class="text-muted small">Order</span>
                 </div>
                 <small class="text-muted"><i class="bi bi-clock me-1"></i> Termasuk pending & selesai</small>
             </div>
         </div>
 
-        <!-- KARTU 3: PUTIH -->
         <div class="col-md-4">
             <div class="bg-white p-4 rounded-4 shadow-sm border h-100" style="border-left: 4px solid #f43f85 !important;">
                 <div class="d-flex justify-content-between align-items-start mb-2">
@@ -57,13 +53,12 @@
                         <i class="bi bi-graph-up-arrow"></i>
                     </div>
                 </div>
-                <h2 class="fw-bold text-dark my-2" id="dashAvgOrder">Rp 0</h2>
+                <h2 class="fw-bold text-dark my-2">Rp {{ number_format($rataRataPengeluaran, 0, ',', '.') }}</h2>
                 <small class="text-muted"><i class="bi bi-calculator me-1"></i> Estimasi biaya per pesanan</small>
             </div>
         </div>
     </div>
 
-    <!-- BANNER PINK AESTHETIC (PERSIS TEKS, FONT & WARNA ASLI) -->
     <div class="p-5 rounded-4 text-center shadow-sm" style="background: linear-gradient(180deg, #fff0f5 0%, #fff8fa 100%); border: 1px solid #fce4ec;">
         <span class="badge bg-white rounded-pill px-4 py-2 mb-4 fw-semibold shadow-sm" style="color: #e91e63; border: 1px solid #f8bbd0;">
             ✨ Jasa Desain Premium & Template PPT Poster
@@ -85,24 +80,4 @@
         </div>
     </div>
 </div>
-
-<!-- SKRIP OTOMATIS HUBUNGKAN DATA TRANSAKSI -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const transactions = JSON.parse(localStorage.getItem('lenadova_transactions')) || [];
-    
-    let totalRevenue = 0;
-    transactions.forEach(item => {
-        totalRevenue += parseInt(item.total) || 0;
-    });
-
-    const totalOrders = transactions.length;
-    const avgOrder = totalOrders > 0 ? Math.round(totalRevenue / totalOrders) : 0;
-
-    document.getElementById('dashTotalRevenue').textContent = "Rp " + totalRevenue.toLocaleString('id-ID');
-    document.getElementById('dashSuccessBadge').textContent = "✔ Dari " + totalOrders + " transaksi berhasil";
-    document.getElementById('dashTotalOrders').textContent = totalOrders;
-    document.getElementById('dashAvgOrder').textContent = "Rp " + avgOrder.toLocaleString('id-ID');
-});
-</script>
 @endsection
