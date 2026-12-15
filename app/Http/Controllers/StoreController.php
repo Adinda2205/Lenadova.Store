@@ -15,15 +15,15 @@ class StoreController extends Controller
 
     public function dashboard()
     {
-        // Hitung seluruh nilai pesanan dari MySQL
-        $totalPemasukan = Order::sum('total');
+        // Pendapatan hanya dari pesanan yang sudah lunas
+        $totalPemasukan = Order::where('status', 'Lunas')->sum('total');
 
         $totalTransaksi = Order::count();
 
         $totalTransaksiLunas = Order::where('status', 'Lunas')->count();
 
-        $rataRataPengeluaran = $totalTransaksi > 0
-            ? $totalPemasukan / $totalTransaksi
+        $rataRataPengeluaran = $totalTransaksiLunas > 0
+            ? $totalPemasukan / $totalTransaksiLunas
             : 0;
 
         return view('store.dashboard', compact(
@@ -103,7 +103,7 @@ class StoreController extends Controller
             ->orderBy('created_at')
             ->get();
 
-        // Hitung otomatis seluruh pesanan
+        // Perhitungan seluruh pesanan
         $totalRevenue = $orders->sum('total');
         $totalRevision = $orders->sum('revision_fee');
         $totalDesign = $orders->sum('base_price');
@@ -113,9 +113,10 @@ class StoreController extends Controller
             ? round($totalRevenue / $totalOrders)
             : 0;
 
-        // Variabel ringkasan untuk tampilan riwayat
-        $totalPendapatan = $totalRevenue;
-        $subtotal = $totalRevenue;
+        // Pendapatan yang benar-benar sudah dibayar
+        $totalPendapatan = Order::where('status', 'Lunas')->sum('total');
+
+        $subtotal = $totalPendapatan;
         $biayaAdmin = $orders->isNotEmpty() ? 1000 : 0;
 
         $statusLunasCount = Order::where('status', 'Lunas')->count();
@@ -134,6 +135,23 @@ class StoreController extends Controller
             'statusLunasCount',
             'statusPendingCount'
         ));
+    }
+
+    // Centang dan batalkan status pembayaran
+    public function togglePayment($id)
+    {
+        $order = Order::findOrFail($id);
+
+        $order->update([
+            'status' => $order->status === 'Lunas'
+                ? 'Masuk / Diproses'
+                : 'Lunas',
+        ]);
+
+        return redirect()->back()->with(
+            'success',
+            'Status pembayaran berhasil diperbarui!'
+        );
     }
 
     public function destroyOrder($id)

@@ -16,5 +16,12 @@ Route::post('/pemesanan', [StoreController::class, 'storeOrder'])
 
 Route::get('/riwayat', [StoreController::class, 'history'])->name('history');
 
+// Centang pembayaran Lunas
+Route::patch('/history/{id}/payment', [StoreController::class, 'togglePayment'])
+    ->name('history.payment');
+
+Route::delete('/history', [StoreController::class, 'clearAllOrders'])
+    ->name('history.clear');
+
 Route::delete('/history/{id}', [StoreController::class, 'destroyOrder'])
     ->name('history.destroy');
